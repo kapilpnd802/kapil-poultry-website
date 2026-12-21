@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>चोकर र चुना | कपिल पोल्ट्री फार्म</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span>
+  </div>
+
+  <div id="menuOverlay" class="menu-overlay"></div>
+  <aside id="sideMenu" class="side-menu glass">
+    <div class="side-menu-header">
+      <div>
+        <div class="menu-brand" data-i18n="brand">कपिल पोल्ट्री</div>
+        <div class="menu-sub" data-i18n="addressShort">भरतपुर-१३, उज्ज्वलनगर</div>
+      </div>
+      <button id="closeMenuBtn" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+    <nav class="side-nav">
+      <a href="index.html" class="nav-link"><span>🏠</span><span data-i18n="navHome">गृहपृष्ठ</span></a>
+      <a href="dana.html" class="nav-link"><span>🌾</span><span data-i18n="navDanas">दानाहरू</span></a>
+      <a href="bhada.html" class="nav-link"><span>🥣</span><span data-i18n="navBhanda">भाँडाहरू</span></a>
+      <a href="chokar.html" class="nav-link active"><span>⚪</span><span data-i18n="navChokar">चोकर र चुना</span></a>
+      <a href="contact.html" class="nav-link"><span>📍</span><span data-i18n="navContact">सम्पर्क र ठेगाना</span></a>
+    </nav>
+    <div class="menu-lang-box"><button class="lang-toggle" type="button">EN</button></div>
+  </aside>
+
+  <header class="top-bar glass">
+    <button id="openMenuBtn" class="icon-btn" aria-label="Menu">≡</button>
+    <div class="title-wrap">
+      <div class="shop-title-pill glass-pill"><h1 data-i18n="navChokar">दाना पसल</h1></div>
+    </div>
+    <div class="header-right">
+      <button class="lang-toggle" type="button">EN</button>
+      <a href="https://www.google.com/maps/search/?api=1&query=Kapil+Poultry+Farm+Bharatpur-13+Ujjwalnagar+Chitwan" target="_blank" rel="noopener noreferrer" class="icon-btn map-btn" aria-label="Google Maps">📍</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="text-align:center;"><a href="index.html" class="back-link" data-i18n="backHome">← गृहपृष्ठमा फर्कनुहोस्</a></div>
+    <div class="glass-panel glass">
+      <div id="chokarGrid" class="product-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer"><p data-i18n="footer">© २०२६ कपिल पोल्ट्री फार्म • kapilpoultry.com.np</p></footer>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      loadCatalogPage(p => {
+        const name = (p.Name || "").toLowerCase();
+        const cat = (p.Category || "").toLowerCase();
+        return name.includes("chhokar") || name.includes("chuna") || cat.includes("supplement") || cat.includes("ingredient");
+      }, "chokarGrid");
+    });
+  </script>
+</body>
+</html>
